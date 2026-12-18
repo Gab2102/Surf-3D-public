@@ -1,0 +1,1 @@
+{"name": "Surf 3D", "short_name": "Surf 3D", "start_url": ".", "scope": ".", "display": "standalone", "orientation": "landscape", "background_color": "#0b3d5c", "theme_color": "#0b3d5c", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]}
