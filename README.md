@@ -1,6 +1,6 @@
 # Wave Rider 3D
 
-Gioco di surf 3D giocabile nel browser, da solo o in due su due dispositivi separati. Versione web 1.3.
+Gioco di surf 3D giocabile nel browser, da solo o in due su due dispositivi separati. Versione web 1.6.
 
 ## Giocare in due
 
