@@ -330,7 +330,7 @@
   in anteprima e sessione (VIP resta oro).
   Admin libero in locale (28/12, v4.1): finche' il gioco
   resta locale su questo telefono, Admin si apre senza
-  codice (WR_ADMIN_LOCAL_FREE=true). Protezione codice
+  codice (WR_ADMIN_LOCAL_FREE=false). Protezione codice
   master mantenuta intatta nel codice (verifyMasterCode,
   lockout, schermata codice): PRIMA di una pubblicazione
   impostare WR_ADMIN_LOCAL_FREE=false.
@@ -12579,7 +12579,7 @@ try{applyCustom(window.localStorage.getItem(M_)||"",Po(window.localStorage.getIt
      in chiaro. Nessun PIN personale creabile sul dispositivo;
      eventuali PIN personali gia' creati vengono rimossi.
    - ECCEZIONE LOCALE TEMPORANEA (28/12, richiesta Gabriele):
-     WR_ADMIN_LOCAL_FREE=true apre Admin senza codice finche'
+     WR_ADMIN_LOCAL_FREE=false apre Admin senza codice finche'
      il gioco resta locale su questo telefono. Prima di
      qualsiasi pubblicazione impostarlo a false: codice,
      verifyMasterCode, lockout e schermata codice restano
@@ -12591,7 +12591,7 @@ try{applyCustom(window.localStorage.getItem(M_)||"",Po(window.localStorage.getIt
    salt (200.000 iterazioni) della forma normalizzata senza
    trattini/spazi/underscore, in maiuscolo. Il codice in chiaro
    non e' presente nel gioco in nessuna forma. */
-var WR_ADMIN_LOCAL_FREE=true; /* SOLO locale su questo telefono: false prima della pubblicazione */
+var WR_ADMIN_LOCAL_FREE=false; /* Copia pubblica: Admin protetto da codice master */
 var ADMIN_SALT_B64="RtJsLXNLYhhB5zm8fIlhcA==",
     ADMIN_HASH_B64="ruMKiSqQ8EruLEq1EXwYGTS9any9vGzK/sqMqweJSBY=";
 function b64Bytes(b64){let bin=atob(b64),out=new Uint8Array(bin.length);
