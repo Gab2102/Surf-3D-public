@@ -185,6 +185,13 @@
   landscape, rotata); rotazione in sessione sopra il
   joystick invariata. Diagnostica: data-wr-dock-fixed="1"
   su <html> + log "[Wave Rider] DOCK-FIXED on".
+  Icone colonna destra piu' in basso (28/12, stessa v4.1):
+  in portrait la colonna scende fino a 64px dal centro,
+  clampata cosi' l'ultima icona resta >=14px sopra
+  safe-area/barra inferiore anche su schermi bassi;
+  landscape, rotata e rotazione in sessione invariate.
+  Diagnostica: data-wr-dock-lowered="1" su <html> + log
+  "[Wave Rider] DOCK-LOWERED portrait".
   Trascinamento pagina bloccato in sessione (28/12, stessa
   v4.1): html/body fissi con overflow hidden e overscroll
   none (niente pull-to-refresh/rimbalzo), touch-action none
@@ -2749,6 +2756,36 @@ div[class*="absolute"][class*="inset-0"][class*="overflow-y-auto"]:not([class*="
       console.log("[Wave Rider] BOARD tapered trapezoid-pad, " +
         "gambe dritte in anteprima");
       console.log("[Wave Rider] DOCK-FIXED on");
+    </script>
+    <style>
+      /* Icone colonna destra piu' in basso in portrait
+         (28/12, stessa v4.1): centrate al 50% erano troppo in
+         alto, con vuoto sotto. Ora la colonna scende fino a
+         64px, clampata in modo che l'ultima icona (rotazione)
+         resti sempre almeno 14px sopra safe-area/barra
+         inferiore, anche su portrait bassi (shift -> 0).
+         Landscape e rotata invariate: li' la colonna e' gia'
+         a filo (altezza logica 390). Rotazione in sessione
+         sopra il joystick invariata (scena playing esclusa). */
+      @media (orientation:portrait){
+        .wr-safe-shell:not(.wr-rotated):not([data-wr-scene="playing"])
+          .wr-dock-rotate,
+        .wr-safe-shell:not(.wr-rotated):not([data-wr-scene="playing"])
+          .wr-dock-chat,
+        .wr-safe-shell:not(.wr-rotated):not([data-wr-scene="playing"])
+          .wr-dock-gear,
+        .wr-safe-shell:not(.wr-rotated):not([data-wr-scene="playing"])
+          .wr-dock-ico{
+          top:calc(50%
+            + clamp(0px, calc(50% - 296px
+                - max(env(safe-area-inset-bottom,0px),
+                      var(--bottom-padding,0px))), 64px)
+            + (var(--dock-i,5) - 5) * var(--dock-step,52px))}}
+    </style>
+    <script>
+      document.documentElement.setAttribute(
+        "data-wr-dock-lowered", "1");
+      console.log("[Wave Rider] DOCK-LOWERED portrait");
     </script>
     <style>
       /* Coppa nuovo record nel riepilogo END: compatta, cosi'
