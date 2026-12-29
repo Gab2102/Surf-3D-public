@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "release": "4.1-assets.1",
+  "release": "4.1-assets.2",
   "gameVersion": "4.1",
   "baseUrl": "./assets/",
   "assets": {
@@ -13,17 +13,17 @@
       "fallback": "embedded"
     },
     "water.normal": {
-      "url": "textures/water-normal.cc29668e.svg",
-      "bytes": 13188,
-      "sha256": "cc29668e9449cde7d5a3eba32b79fe6a3ae026bba1d0622a24c0d72ccf55c059",
+      "url": "textures/water-normal.d33a4e19.svg",
+      "bytes": 63052,
+      "sha256": "d33a4e198a15903d1ef7954ea0b3ab0e869dae75fe60ba08d2a7d08d12b88126",
       "priority": "session",
       "kind": "texture",
       "fallback": "embedded"
     },
     "foam.detail": {
-      "url": "textures/foam-detail.44739700.svg",
-      "bytes": 95428,
-      "sha256": "44739700a62e8896bce9697ce151cb76f3e877ae8a266c8bf78913cde6d20de7",
+      "url": "textures/foam-detail.0c5e9fcd.svg",
+      "bytes": 464372,
+      "sha256": "0c5e9fcd4dff082777a0a4505af5bf51412f5fe7a92da03929a4f615b489e0d9",
       "priority": "session",
       "kind": "texture",
       "fallback": "embedded"
@@ -58,6 +58,14 @@
       "sha256": "0ba406fab2d98829738f7bae78de79343fc77ac0f242bede9764a45e65e39f1d",
       "priority": "optional",
       "kind": "image",
+      "fallback": "embedded"
+    },
+    "beach.sand": {
+      "url": "textures/beach-sand.7e0a2dea.svg",
+      "bytes": 26684,
+      "sha256": "7e0a2dea763cb9a6e7fdc70aa2e7dfad6b47fa86f6830d78890c81564d9b7be6",
+      "priority": "session",
+      "kind": "texture",
       "fallback": "embedded"
     }
   }
