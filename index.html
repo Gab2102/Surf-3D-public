@@ -2997,6 +2997,23 @@ button.wr-hb-box:active{transform:scale(.98)}
        @keyframes wrSplashFade{from{opacity:0;transform:scale(1.04)}to{opacity:1;transform:scale(1)}}
        @media (prefers-reduced-motion:reduce){.wr-splash-overlay{animation:none}}
     </style>
+    <style>
+      /* Fascia gialla in basso eliminata (29/12): era la scena
+         3D animata originale (idle) che sbordava sotto i
+         pannelli delle varie schermate. Fuori dalla sessione
+         (menu/over) la scena non si vede piu': restano Home
+         con immagine statica e pannelli su fondo scuro.
+         visibility (non display) cosi' canvas e resize del
+         motore restano intatti al via della sessione. */
+      .wr-safe-shell:not([data-wr-scene="playing"]):not([data-wr-scene="paused"])
+        div[aria-label="Scena 3D del gioco Surf"]{
+        visibility:hidden}
+    </style>
+    <script>
+      document.documentElement.setAttribute(
+        "data-wr-menu-scene", "hidden");
+      console.log("[Wave Rider] MENU-SCENE hidden, no yellow band");
+    </script>
   </head>
   <body>
     <div data-wave-rider-root=""></div>
