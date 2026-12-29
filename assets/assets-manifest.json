@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "release": "4.1-assets.1",
+  "gameVersion": "4.1",
+  "baseUrl": "./assets/",
+  "assets": {
+    "home.tube": {
+      "url": "home-surfer-tubo-portrait.svg",
+      "bytes": 210733,
+      "sha256": "47900c60c1172f0ff7e3d9300691154e3c73447f4f44f8ecd1b599efc94023f1",
+      "priority": "critical",
+      "kind": "image",
+      "fallback": "embedded"
+    },
+    "water.normal": {
+      "url": "textures/water-normal.cc29668e.svg",
+      "bytes": 13188,
+      "sha256": "cc29668e9449cde7d5a3eba32b79fe6a3ae026bba1d0622a24c0d72ccf55c059",
+      "priority": "session",
+      "kind": "texture",
+      "fallback": "embedded"
+    },
+    "foam.detail": {
+      "url": "textures/foam-detail.44739700.svg",
+      "bytes": 95428,
+      "sha256": "44739700a62e8896bce9697ce151cb76f3e877ae8a266c8bf78913cde6d20de7",
+      "priority": "session",
+      "kind": "texture",
+      "fallback": "embedded"
+    },
+    "preview.uomo-corti": {
+      "url": "surfer-uomo-corti.svg",
+      "bytes": 241557,
+      "sha256": "4039e54033c4e0b23c1573232a1dbf529360c81dac8c91a01ba0040281ccab46",
+      "priority": "preview",
+      "kind": "image",
+      "fallback": "embedded"
+    },
+    "preview.uomo-lunghi": {
+      "url": "surfer-uomo-lunghi.svg",
+      "bytes": 242969,
+      "sha256": "9c2910475a67a44548240fb2280426f0a88d78d5bb0c7ddbdca406bc2406835c",
+      "priority": "preview",
+      "kind": "image",
+      "fallback": "embedded"
+    },
+    "preview.donna-corti": {
+      "url": "surfer-donna-corti.svg",
+      "bytes": 242749,
+      "sha256": "d806d580e6548e11d37e7814646096177522730c67f4819101414cbe2749f6d2",
+      "priority": "preview",
+      "kind": "image",
+      "fallback": "embedded"
+    },
+    "preview.donna-lunghi": {
+      "url": "surfer-donna-lunghi.svg",
+      "bytes": 244373,
+      "sha256": "0ba406fab2d98829738f7bae78de79343fc77ac0f242bede9764a45e65e39f1d",
+      "priority": "optional",
+      "kind": "image",
+      "fallback": "embedded"
+    }
+  }
+}

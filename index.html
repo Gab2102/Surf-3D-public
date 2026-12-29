@@ -7,6 +7,11 @@
   globale (layer in fondo a <body>, data-wr-supabase);
   fallback locale completo senza rete/Anonymous Sign-Ins.
   Non pubblicato online senza consenso esplicito.
+  Asset esterni prototipo locale (29/12, stessa v4.1):
+  manifest assets/assets-manifest.json, caricamento
+  progressivo/cache/hash/fallback incorporato, texture
+  acqua+schiuma esterne sullo shader onda (layer in fondo
+  a <body>, data-wr-assets). Non pubblicato online.
   Casse giornaliere diverse per giorno (29/12, stessa v4.1):
   7 casse con tema, colori, forma, lucchetto ed emblema
   propri, crescenti col premio: G1 Sabbia (legno chiaro,
@@ -162,8 +167,7 @@
   8/6px). Diagnostica: data-wr-home-info-below=
   "bottom-edge", data-wr-dock-raised="1",
   data-wr-home-balance-gap="18" su <html>.
-  Titolo Home pubblico: WAVE RIDER 3D + ONLINE,
-  colori pubblici precedenti.
+  Titolo Home pubblico ONLINE (29/12, stessa v4.1).
   Rettangolo info Spot/Sfide sotto SFIDA ONLINE (29/12,
   stessa v4.1): il pannello .wr-home-info e' spostato
   dal blocco titolo al blocco pulsanti, dopo SFIDA
@@ -547,7 +551,7 @@
   in anteprima e sessione (VIP resta oro).
   Admin libero in locale (28/12, v4.1): finche' il gioco
   resta locale su questo telefono, Admin si apre senza
-  codice (WR_ADMIN_LOCAL_FREE=false). Protezione codice
+  codice (WR_ADMIN_LOCAL_FREE=true). Protezione codice
   master mantenuta intatta nel codice (verifyMasterCode,
   lockout, schermata codice): PRIMA di una pubblicazione
   impostare WR_ADMIN_LOCAL_FREE=false.
@@ -3561,6 +3565,7 @@ button.wr-hb-box:active{transform:scale(.98)}
         "data-wr-menu-scene", "hidden");
       console.log("[Wave Rider] MENU-SCENE hidden, no yellow band");
     </script>
+      
     <script>document.documentElement.setAttribute("data-wr-home-info-below","sfida");console.log("[Wave Rider] HOME-INFO below-sfida on");document.documentElement.setAttribute("data-wr-xp-number","violet");console.log("[Wave Rider] XP-NUMBER violet on");document.documentElement.setAttribute("data-wr-vip-x2","off");console.log("[Wave Rider] VIP-X2 off");document.documentElement.setAttribute("data-wr-daily-chests","7-designs");console.log("[Wave Rider] DAILY-CHESTS 7-designs on");</script>
 
     <style id="wr-home-bottom-raised-dock">
@@ -13458,7 +13463,7 @@ try{applyCustom(window.localStorage.getItem(M_)||"",Po(window.localStorage.getIt
      in chiaro. Nessun PIN personale creabile sul dispositivo;
      eventuali PIN personali gia' creati vengono rimossi.
    - ECCEZIONE LOCALE TEMPORANEA (28/12, richiesta Gabriele):
-     WR_ADMIN_LOCAL_FREE=false apre Admin senza codice finche'
+     WR_ADMIN_LOCAL_FREE=true apre Admin senza codice finche'
      il gioco resta locale su questo telefono. Prima di
      qualsiasi pubblicazione impostarlo a false: codice,
      verifyMasterCode, lockout e schermata codice restano
@@ -16540,6 +16545,459 @@ function TC(){return m.jsx("span",{role:"img","aria-label":"Coppa del record mig
   setTimeout(init, 800);
 })();
 
+</script>
+<script>
+/* ============================================================
+   WAVE RIDER 3D — Asset esterni, prototipo locale (29/12,
+   stessa v4.1). Piano: workspace/projects/
+   wave-rider-asset-esterni.md (fasi 1+3, pilota fase 2 su
+   acqua/schiuma). Manifest assets/assets-manifest.json
+   (release 4.1-assets.1): caricamento progressivo per
+   priorita' (critical>session>preview>optional, max 2
+   download), verifica SHA-256, Cache API "wr-assets-4.1.1"
+   cache-first sui file con hash, retry con backoff.
+   Texture esterne tileable 1024 (normale acqua + dettaglio
+   schiuma) applicate allo shader onda via window.__wrEngine
+   con dissolvenza; downgrade automatico se FPS basso.
+   Fallback incorporato completo: manifest irraggiungibile,
+   asset 404/corrotto o shader non agganciabile = grafica
+   procedurale attuale, Home mai bloccata. Service Worker
+   rimandato alla fase GitHub Pages (qui solo assets/ e'
+   servita: uno sw.js in assets/ avrebbe scope assets/).
+   Diagnostica: data-wr-assets su <html>, log
+   "[Wave Rider] ASSETS ...", window.WR_ASSETS.
+   Non pubblicato online senza consenso esplicito.
+   ============================================================ */
+(function () {
+  "use strict";
+  var MANIFEST_URL = "assets/assets-manifest.json";
+  var CACHE_NAME = "wr-assets-4.1.1";
+  var EMBEDDED = {
+    schema: 1, release: "4.1-assets.1", gameVersion: "4.1", baseUrl: "./assets/",
+    assets: {
+      "home.tube": { url: "home-surfer-tubo-portrait.svg", bytes: 210733, sha256: "47900c60c1172f0ff7e3d9300691154e3c73447f4f44f8ecd1b599efc94023f1", priority: "critical", kind: "image", fallback: "embedded" },
+      "water.normal": { url: "textures/water-normal.cc29668e.svg", bytes: 13188, sha256: "cc29668e9449cde7d5a3eba32b79fe6a3ae026bba1d0622a24c0d72ccf55c059", priority: "session", kind: "texture", fallback: "embedded" },
+      "foam.detail": { url: "textures/foam-detail.44739700.svg", bytes: 95428, sha256: "44739700a62e8896bce9697ce151cb76f3e877ae8a266c8bf78913cde6d20de7", priority: "session", kind: "texture", fallback: "embedded" },
+      "preview.uomo-corti": { url: "surfer-uomo-corti.svg", bytes: 241557, sha256: "4039e54033c4e0b23c1573232a1dbf529360c81dac8c91a01ba0040281ccab46", priority: "preview", kind: "image", fallback: "embedded" },
+      "preview.uomo-lunghi": { url: "surfer-uomo-lunghi.svg", bytes: 242969, sha256: "9c2910475a67a44548240fb2280426f0a88d78d5bb0c7ddbdca406bc2406835c", priority: "preview", kind: "image", fallback: "embedded" },
+      "preview.donna-corti": { url: "surfer-donna-corti.svg", bytes: 242749, sha256: "d806d580e6548e11d37e7814646096177522730c67f4819101414cbe2749f6d2", priority: "preview", kind: "image", fallback: "embedded" },
+      "preview.donna-lunghi": { url: "surfer-donna-lunghi.svg", bytes: 244373, sha256: "0ba406fab2d98829738f7bae78de79343fc77ac0f242bede9764a45e65e39f1d", priority: "optional", kind: "image", fallback: "embedded" }
+    }
+  };
+  var PRIORITY = { critical: 0, session: 1, preview: 2, optional: 3 };
+  var state = {
+    status: "loading", manifestSource: "embedded", release: EMBEDDED.release,
+    loaded: {}, failed: {}, fromCache: 0, downloadedBytes: 0,
+    totalBytes: 0, doneBytes: 0, applied: false, mix: 0, downgrades: 0
+  };
+  var blobs = {};
+  var pill = null, pillTimer = null;
+
+  function log(m) { try { console.log("[Wave Rider] ASSETS " + m); } catch (e) {} }
+  function setStatus(s) {
+    state.status = s;
+    try { document.documentElement.setAttribute("data-wr-assets", s); } catch (e) {}
+    log(s + " (manifest " + state.manifestSource + ", release " + state.release + ")");
+    renderInfo();
+  }
+  function fmtMB(b) { return (b / 1048576).toFixed(2).replace(".", ",") + " MB"; }
+
+  function showPill(text, sticky) {
+    try {
+      if (!pill) {
+        pill = document.createElement("div");
+        pill.id = "wr-assets-pill";
+        pill.setAttribute("role", "status");
+        pill.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);" +
+          "bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 14px);" +
+          "z-index:2147483000;pointer-events:none;background:rgba(6,34,43,.82);color:#dff6f2;" +
+          "font:700 11px/1.3 system-ui,sans-serif;padding:7px 12px;border-radius:999px;" +
+          "backdrop-filter:blur(6px);opacity:0;transition:opacity .35s;white-space:nowrap";
+        document.body.appendChild(pill);
+      }
+      pill.textContent = text;
+      pill.style.opacity = "1";
+      if (pillTimer) clearTimeout(pillTimer);
+      if (!sticky) pillTimer = setTimeout(function () { if (pill) pill.style.opacity = "0"; }, 2600);
+    } catch (e) {}
+  }
+
+  function fetchTimeout(url, ms) {
+    return new Promise(function (resolve, reject) {
+      var ctrl = ("AbortController" in window) ? new AbortController() : null;
+      var t = setTimeout(function () { if (ctrl) ctrl.abort(); reject(new Error("timeout")); }, ms);
+      fetch(url, ctrl ? { signal: ctrl.signal } : undefined).then(function (r) {
+        clearTimeout(t); resolve(r);
+      }, function (e) { clearTimeout(t); reject(e); });
+    });
+  }
+
+  function sha256Hex(buf) {
+    if (!(window.crypto && crypto.subtle && crypto.subtle.digest)) return Promise.resolve(null);
+    return crypto.subtle.digest("SHA-256", buf).then(function (h) {
+      return Array.prototype.map.call(new Uint8Array(h), function (b) {
+        return ("0" + b.toString(16)).slice(-2);
+      }).join("");
+    }).catch(function () { return null; });
+  }
+
+  function cacheOpen() {
+    if (!("caches" in window)) return Promise.resolve(null);
+    return caches.open(CACHE_NAME).catch(function () { return null; });
+  }
+
+  function loadAsset(id, entry, baseUrl, attempt) {
+    var url = baseUrl + entry.url;
+    return cacheOpen().then(function (cache) {
+      var fromCache = cache ? cache.match(url).catch(function () { return null; })
+                            : Promise.resolve(null);
+      return fromCache.then(function (hit) {
+        if (hit) {
+          return hit.arrayBuffer().then(function (buf) {
+            return verify(id, entry, buf, true).then(function (ok) {
+              if (ok) { state.fromCache++; return buf; }
+              if (cache) cache.delete(url).catch(function () {});
+              return download(id, entry, url, cache, attempt);
+            });
+          });
+        }
+        return download(id, entry, url, cache, attempt);
+      });
+    });
+  }
+
+  function verify(id, entry, buf, cached) {
+    if (!entry.sha256) return Promise.resolve(true);
+    return sha256Hex(buf).then(function (hex) {
+      if (hex === null) { log(id + ": SHA-256 non verificabile qui, accetto"); return true; }
+      if (hex !== entry.sha256) {
+        log(id + ": hash errato" + (cached ? " in cache, scarto" : "") + " -> fallback");
+        return false;
+      }
+      return true;
+    });
+  }
+
+  function download(id, entry, url, cache, attempt) {
+    return fetchTimeout(url, 15000).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.arrayBuffer();
+    }).then(function (buf) {
+      return verify(id, entry, buf, false).then(function (ok) {
+        if (!ok) throw new Error("hash");
+        state.downloadedBytes += buf.byteLength;
+        if (cache) {
+          try {
+            cache.put(url, new Response(buf.slice(0), {
+              headers: { "Content-Type": /\.svg$/i.test(url) ? "image/svg+xml" : (/\.webp$/i.test(url) ? "image/webp" : "image/jpeg") }
+            })).catch(function () {});
+          } catch (e) {}
+        }
+        return buf;
+      });
+    }).catch(function (err) {
+      if (attempt < 2) {
+        var wait = attempt === 0 ? 600 : 1500;
+        log(id + ": tentativo " + (attempt + 1) + " fallito (" + err.message + "), riprovo");
+        return new Promise(function (res) { setTimeout(res, wait); })
+          .then(function () { return loadAsset(id, entry, url.slice(0, url.length - entry.url.length), attempt + 1); });
+      }
+      throw err;
+    });
+  }
+
+  function runQueue(manifest) {
+    var baseUrl = manifest.baseUrl || "./assets/";
+    var saveData = !!(navigator.connection && navigator.connection.saveData);
+    var ids = Object.keys(manifest.assets).filter(function (id) {
+      var p = manifest.assets[id].priority;
+      if (saveData && (p === "preview" || p === "optional")) return false;
+      return true;
+    }).sort(function (a, b) {
+      return (PRIORITY[manifest.assets[a].priority] || 9) -
+             (PRIORITY[manifest.assets[b].priority] || 9);
+    });
+    state.totalBytes = ids.reduce(function (s, id) {
+      var e = manifest.assets[id];
+      return s + ((e.priority === "critical" || e.priority === "session") ? (e.bytes || 0) : 0);
+    }, 0);
+    state.doneBytes = 0;
+    if (state.totalBytes > 0) showPill("Asset grafici… 0%", true);
+
+    var index = 0, active = 0;
+    return new Promise(function (resolve) {
+      function next() {
+        if (index >= ids.length && active === 0) { resolve(); return; }
+        while (active < 2 && index < ids.length) {
+          (function (id) {
+            var entry = manifest.assets[id];
+            active++;
+            loadAsset(id, entry, baseUrl, 0).then(function (buf) {
+              blobs[id] = new Blob([buf], { type: /\.svg$/i.test(entry.url) ? "image/svg+xml" : (/\.webp$/i.test(entry.url) ? "image/webp" : "image/jpeg") });
+              state.loaded[id] = buf.byteLength;
+            }).catch(function (err) {
+              state.failed[id] = String(err && err.message || err);
+              log(id + ": fallback incorporato (" + state.failed[id] + ")");
+            }).then(function () {
+              active--;
+              if (entry.priority === "critical" || entry.priority === "session") {
+                state.doneBytes += entry.bytes || 0;
+                var pct = state.totalBytes ? Math.min(100, Math.round(state.doneBytes / state.totalBytes * 100)) : 100;
+                showPill("Asset grafici… " + pct + "% · " + fmtMB(Math.min(state.doneBytes, state.totalBytes)) + "/" + fmtMB(state.totalBytes), pct < 100);
+              }
+              next();
+            });
+          })(ids[index++]);
+        }
+      }
+      next();
+    });
+  }
+
+  /* --- Applicazione texture allo shader onda esistente --- */
+  function findTextureCtor(eng) {
+    var ctor = null;
+    try {
+      eng.scene.traverse(function (o) {
+        if (ctor || !o.material) return;
+        var mats = Array.isArray(o.material) ? o.material : [o.material];
+        for (var i = 0; i < mats.length; i++) {
+          if (mats[i] && mats[i].map && mats[i].map.isTexture) { ctor = mats[i].map.constructor; return; }
+        }
+      });
+    } catch (e) {}
+    return ctor;
+  }
+
+  function makeTexture(Ctor, blob, eng) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(blob);
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var tex = new Ctor(img);
+          tex.wrapS = 1000; tex.wrapT = 1000; /* RepeatWrapping */
+          tex.magFilter = 1006; tex.minFilter = 1008; /* Linear / LinearMipmapLinear */
+          tex.generateMipmaps = true;
+          try {
+            tex.anisotropy = Math.min(8, eng.renderer.capabilities.getMaxAnisotropy());
+          } catch (e) {}
+          tex.needsUpdate = true;
+          URL.revokeObjectURL(url);
+          resolve(tex);
+        } catch (e) { URL.revokeObjectURL(url); reject(e); }
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); reject(new Error("decode")); };
+      img.src = url;
+    });
+  }
+
+  var GLSL_DECL = "uniform sampler2D uExtNormal;\nuniform sampler2D uExtFoam;\nuniform float uExtMix;\n";
+  var GLSL_BODY =
+    "    {\n" +
+    "      vec2 euv1 = vWorld.xz * 0.22 + vec2(-uTime * 0.020, uTime * 0.013);\n" +
+    "      vec2 euv2 = vWorld.xz * 0.55 + vec2(uTime * 0.031, -uTime * 0.017);\n" +
+    "      vec3 en = texture2D(uExtNormal, euv1).rgb * 2.0 - 1.0;\n" +
+    "      float ef = texture2D(uExtFoam, euv2).r;\n" +
+    "      float ef2 = texture2D(uExtFoam, vWorld.xz * 0.16 + vec2(-uTime * 0.011, 0.0)).r;\n" +
+    "      float lace = clamp(ef * 0.65 + ef2 * 0.55, 0.0, 1.0);\n" +
+    "      col = mix(col, col * (0.78 + 0.44 * lace), uExtMix * foamSharp);\n" +
+    "      float glint = pow(clamp(en.x * 0.5 + en.y * 0.5 + 0.5, 0.0, 1.0), 6.0);\n" +
+    "      col += vec3(0.05, 0.09, 0.10) * glint * uExtMix * (1.0 - foamSharp) * smoothstep(0.15, 0.75, hn);\n" +
+    "      col *= 1.0 + uExtMix * 0.05 * (en.x + en.y) * (1.0 - foamSharp);\n" +
+    "    }\n";
+
+  function applyTextures(tries) {
+    if (state.applied) return;
+    if (!blobs["water.normal"] || !blobs["foam.detail"]) return;
+    var eng = window.__wrEngine;
+    if (!eng || !eng.waveMat || !eng.scene) {
+      if ((tries || 0) < 40) setTimeout(function () { applyTextures((tries || 0) + 1); }, 500);
+      else log("motore non agganciabile: resta grafica incorporata");
+      return;
+    }
+    var Ctor = findTextureCtor(eng);
+    if (!Ctor) {
+      if ((tries || 0) < 40) setTimeout(function () { applyTextures((tries || 0) + 1); }, 500);
+      else log("nessuna texture scena da cui derivare il costruttore: fallback");
+      return;
+    }
+    Promise.all([
+      makeTexture(Ctor, blobs["water.normal"], eng),
+      makeTexture(Ctor, blobs["foam.detail"], eng)
+    ]).then(function (texs) {
+      var mat = eng.waveMat;
+      var anchor = "gl_FragColor = vec4(col, 1.0);";
+      if (mat.fragmentShader.indexOf("uExtMix") === -1) {
+        if (mat.fragmentShader.indexOf(anchor) === -1) {
+          log("ancora shader onda non trovata: fallback incorporato");
+          return;
+        }
+        mat.fragmentShader = GLSL_DECL + mat.fragmentShader.replace(anchor, GLSL_BODY + "    " + anchor);
+      }
+      mat.uniforms.uExtNormal = { value: texs[0] };
+      mat.uniforms.uExtFoam = { value: texs[1] };
+      mat.uniforms.uExtMix = { value: 0 };
+      mat.needsUpdate = true;
+      state.applied = true;
+      setStatus(Object.keys(state.failed).length ? "partial" : "external");
+      showPill("Grafica esterna attiva · " + fmtMB(state.downloadedBytes) + " scaricati" +
+               (state.fromCache ? " · " + state.fromCache + " da cache" : ""));
+      log("texture acqua/schiuma applicate allo shader onda");
+      var t0 = performance.now();
+      (function fade(now) {
+        var k = Math.min(1, (now - t0) / 1200);
+        state.mix = k;
+        if (mat.uniforms.uExtMix) mat.uniforms.uExtMix.value = k;
+        if (k < 1) requestAnimationFrame(fade);
+      })(t0);
+      watchFps(mat);
+    }).catch(function (err) {
+      log("applicazione texture fallita (" + err.message + "): fallback incorporato");
+    });
+  }
+
+  /* Downgrade automatico: FPS basso in sessione -> dettaglio ridotto. */
+  function watchFps(mat) {
+    var frames = 0, start = performance.now(), lowStreak = 0;
+    function tick(now) {
+      frames++;
+      if (now - start >= 3000) {
+        var fps = frames * 1000 / (now - start);
+        var playing = document.documentElement.getAttribute("data-wr-scene") === "playing" ||
+                      document.querySelector('[data-wr-scene="playing"]');
+        if (playing && fps < 38 && state.mix > 0) {
+          lowStreak++;
+          if (lowStreak >= 1) {
+            state.mix = state.mix > 0.5 ? 0.5 : 0;
+            state.downgrades++;
+            if (mat.uniforms.uExtMix) mat.uniforms.uExtMix.value = state.mix;
+            log("FPS " + fps.toFixed(0) + " in sessione: dettaglio esterno -> " + state.mix);
+            lowStreak = 0;
+          }
+        } else lowStreak = 0;
+        frames = 0; start = now;
+        if (state.mix <= 0) return;
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* --- Riga informativa in Impostazioni > Informazioni --- */
+  function infoText() {
+    var ok = Object.keys(state.loaded).length;
+    var ko = Object.keys(state.failed).length;
+    return "Asset grafici esterni (prototipo locale, v4.1): release " + state.release +
+      " · manifest " + (state.manifestSource === "network" ? "da rete" : "incorporato (fallback)") +
+      " · " + ok + " caricati" + (ko ? ", " + ko + " in fallback" : "") +
+      " · scaricati " + fmtMB(state.downloadedBytes) +
+      (state.fromCache ? " · " + state.fromCache + " da cache" : "") +
+      " · dettaglio acqua/schiuma " + (state.applied ? "attivo" : "non attivo") +
+      (state.downgrades ? " · downgrade FPS x" + state.downgrades : "") + ".";
+  }
+  function renderInfo() {
+    try {
+      var el = document.getElementById("wr-assets-info-text");
+      if (el) el.textContent = infoText();
+    } catch (e) {}
+  }
+  function injectInfo() {
+    try {
+      if (document.getElementById("wr-assets-info")) return;
+      var items = document.querySelectorAll("li");
+      for (var i = 0; i < items.length; i++) {
+        if (/^v4\.1\b/.test((items[i].textContent || "").trim()) && items[i].parentNode) {
+          var box = document.createElement("li");
+          box.id = "wr-assets-info";
+          box.className = items[i].className;
+          var p = document.createElement("div");
+          p.id = "wr-assets-info-text";
+          p.textContent = infoText();
+          var row = document.createElement("div");
+          row.style.cssText = "display:flex;gap:8px;margin-top:8px;flex-wrap:wrap";
+          var b1 = document.createElement("button");
+          b1.type = "button"; b1.textContent = "Libera cache grafica";
+          b1.style.cssText = "padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:11px";
+          b1.addEventListener("click", function () { window.WR_ASSETS.clearCache(); });
+          var b2 = document.createElement("button");
+          b2.type = "button"; b2.textContent = "Ricarica asset";
+          b2.style.cssText = b1.style.cssText;
+          b2.addEventListener("click", function () { window.WR_ASSETS.reload(); });
+          row.appendChild(b1); row.appendChild(b2);
+          box.appendChild(p); box.appendChild(row);
+          items[i].parentNode.insertBefore(box, items[i]);
+          return;
+        }
+      }
+    } catch (e) {}
+  }
+
+  function start() {
+    setStatus("loading");
+    fetchTimeout(MANIFEST_URL, 2500).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function (m) {
+      if (!m || m.schema !== 1 || !m.assets) throw new Error("schema");
+      state.manifestSource = "network";
+      state.release = m.release || state.release;
+      return m;
+    }).catch(function (err) {
+      log("manifest di rete non disponibile (" + err.message + "): uso copia incorporata");
+      state.manifestSource = "embedded";
+      return EMBEDDED;
+    }).then(function (manifest) {
+      return runQueue(manifest);
+    }).then(function () {
+      if (!blobs["water.normal"] || !blobs["foam.detail"]) {
+        setStatus("fallback");
+        showPill("Grafica incorporata (asset esterni non disponibili)");
+        return;
+      }
+      applyTextures(0);
+      setTimeout(function () {
+        if (!state.applied && state.status === "loading") setStatus("fallback");
+      }, 25000);
+    }).catch(function (err) {
+      log("errore imprevisto (" + err.message + "): fallback incorporato");
+      setStatus("fallback");
+    });
+    try {
+      var obs = new MutationObserver(function () { injectInfo(); });
+      obs.observe(document.body, { childList: true, subtree: true });
+    } catch (e) {}
+  }
+
+  window.WR_ASSETS = {
+    status: function () {
+      return {
+        status: state.status, release: state.release,
+        manifestSource: state.manifestSource,
+        loaded: Object.keys(state.loaded), failed: state.failed,
+        fromCache: state.fromCache, downloadedBytes: state.downloadedBytes,
+        applied: state.applied, mix: state.mix, downgrades: state.downgrades
+      };
+    },
+    reload: function () {
+      blobs = {}; state.loaded = {}; state.failed = {};
+      state.downloadedBytes = 0; state.fromCache = 0;
+      log("ricaricamento manuale asset");
+      start();
+    },
+    clearCache: function () {
+      if (!("caches" in window)) { showPill("Cache grafica non disponibile qui"); return; }
+      caches.delete(CACHE_NAME).then(function (ok) {
+        log("cache grafica " + (ok ? "liberata" : "gia' vuota"));
+        showPill(ok ? "Cache grafica liberata" : "Cache grafica gia' vuota");
+      }).catch(function () { showPill("Cache grafica non liberata"); });
+    }
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { setTimeout(start, 600); });
+  } else setTimeout(start, 600);
+})();
 </script>
   </body>
 </html>
