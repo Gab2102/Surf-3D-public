@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- wr-build: v4.1-20270101-scegli-personaggio -->
+<!-- wr-build: v4.1-20270101-dettaglio-senza-scegli -->
 <!--
   ================================================================
   WAVE RIDER 3D — versione ONLINE v4.1 (codice sorgente completo)
@@ -15207,13 +15207,13 @@ locked?m.jsxs("div",{children:[
   m.jsx("button",{type:"button","aria-label":"Personalizza "+(K.name||"il tuo personaggio")+": nome, uomo o donna, abbigliamento, capelli corti o lunghi, muta, tavola, occhi e accessorio",
     onClick:()=>{try{window.__wrCustomSnap=JSON.stringify(loadCustom((_t.current||dt.trim()||"Giocatore"),"kai"))}catch{window.__wrCustomSnap=null}pt("custom")},
     className:"wr-action mt-3 h-[52px] w-full rounded-3xl bg-[#2fd4c4] font-display text-[17px] whitespace-nowrap text-[#06222b] active:bg-[#8fe8dc]",
-    children:"🎨 PERSONALIZZAZIONI"}),
+    children:"🎨 PERSONALIZZA"}),
   K.id!=="vip"&&m.jsxs("button",{type:"button","aria-label":"Potenzia "+(K.name||"il tuo personaggio")+" con gli XP delle missioni"+(wrBadges.xp?", "+wrBadges.xp+" potenziamenti disponibili da effettuare":""),
     "data-wr-upgrade-badge-count":wrBadges.xp>0?String(wrBadges.xp):undefined,
     onClick:()=>pt("upgrade"),
     className:"wr-action mt-2.5 h-[52px] w-full rounded-3xl bg-[#ffd76a] font-display text-[17px] whitespace-nowrap text-[#06222b] active:bg-white",
     style:{position:"relative",overflow:"visible"},
-    children:["⚡ POTENZIAMENTI",wrBadge(wrBadges.xp)]})]})
+    children:["⚡ POTENZIA",wrBadge(wrBadges.xp)]})]})
 ]})})})()
 ,W&&Y==="custom"&&(()=>{let nm=(_t.current||dt.trim()||"Giocatore"),cu=loadCustom(nm,"kai"),
 set=(f,v)=>{saveCustom(nm,"kai",{[f]:v});applyCustom(nm,"kai");e.current?.setCharacter(Vt,!0);setCustomTick(t2=>t2+1)},
