@@ -1,8 +1,16 @@
 <!doctype html>
-<!-- wr-build: v4.1-20270102-punti-interi-tab-hud -->
+<!-- wr-build: v4.1-20270102-finale-unica-schermata -->
 <!--
   ================================================================
   WAVE RIDER 3D — versione ONLINE v4.1 (codice sorgente completo)
+  Finale unica schermata compatta (02/01, stessa v4.1):
+  portrait e landscape/entrambe le rotazioni coppa,
+  punteggio su una riga, statistiche, XP, missioni
+  riscuotibili, prossima missione, sfide e azioni
+  RIVINCITA/RIGIOCA+HOME sempre interi e visibili senza
+  scroll di pagina ne' sovrapposizioni; solo la lista
+  missioni scorre internamente se sono molte.
+  Diagnostica: data-wr-final="single-screen-compact".
   Punti interi grezzi ovunque (02/01, stessa v4.1):
   rimossa la scritta kp e niente decimali (50.100, non
   50,1) in HUD, trick, callout, finale, classifica
@@ -4229,7 +4237,7 @@ button.wr-hb-box:active{transform:scale(.98)}
         document.documentElement.setAttribute(
           "data-wr-hud-landscape", "compact-top-callout-lane");
         document.documentElement.setAttribute(
-          "data-wr-final", "single-screen");
+          "data-wr-final", "single-screen-compact");
         console.log("[Wave Rider] VERSION-BADGE v4.1 top-strip on");
         attach();
         document.addEventListener("DOMContentLoaded", attach);
@@ -4441,6 +4449,82 @@ button.wr-hb-box:active{transform:scale(.98)}
 .wr-safe-shell.wr-rotated .wr-f-missions .wr-end-reward{font-size:11px!important}
 .wr-safe-shell.wr-rotated .wr-f-next,.wr-f-challenges{padding:6px 11px!important}
 .wr-safe-shell.wr-rotated .wr-f-stats>div{padding:4px 2px!important}
+      /* Finale unica schermata (02/01): sezioni fisse,
+         solo lista missioni flessibile con scroll interno.
+         Mai flex che schiaccia contenuto visibile. */
+      .wr-final-wrap{height:100%;min-height:0}
+      .wr-final-panel{height:100%;min-height:0;gap:5px;
+        padding:12px 14px!important}
+      .wr-final-panel>*{flex:0 0 auto;min-width:0}
+      .wr-f-title{font-size:clamp(26px,7.5vw,34px)!important;
+        line-height:1!important;white-space:nowrap}
+      .wr-f-cup{min-height:0;overflow:hidden}
+      .wr-f-cup svg{height:clamp(54px,11dvh,88px)!important;
+        width:auto!important;max-width:100%}
+      .wr-f-cup span{font-size:10px!important;margin-top:2px!important;
+        white-space:nowrap}
+      .wr-f-score>div:first-child{
+        font-size:clamp(30px,9.5vw,40px)!important;
+        line-height:1!important;white-space:nowrap}
+      .wr-f-score>div:last-child{margin-top:2px!important;
+        font-size:10px!important;white-space:nowrap;
+        overflow:hidden;text-overflow:ellipsis}
+      .wr-f-stats{gap:6px!important}
+      .wr-f-stats>div{padding:5px 2px!important;min-width:0}
+      .wr-f-stats>div>div:first-child{font-size:17px!important}
+      .wr-f-stats>div>div:last-child{font-size:8.5px!important;
+        white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .wr-f-xp{flex-wrap:nowrap!important;gap:6px!important}
+      .wr-f-xp>div{padding:4px 12px!important;white-space:nowrap}
+      .wr-f-xp span{font-size:15px!important}
+      .wr-f-missions{flex:1 1 auto!important;min-height:0!important;
+        display:flex;flex-direction:column;overflow:hidden!important}
+      .wr-f-missions>div:first-child{flex:0 0 auto;margin-top:0!important}
+      .wr-f-missions ul{flex:1 1 auto;min-height:0;
+        overflow-y:auto!important;overscroll-behavior:contain;
+        -webkit-overflow-scrolling:touch;scrollbar-width:thin;
+        padding-right:2px}
+      .wr-f-missions .wr-end-row{padding:5px 10px!important;
+        min-height:34px}
+      .wr-f-missions .wr-end-name{white-space:nowrap;overflow:hidden;
+        text-overflow:ellipsis}
+      .wr-f-missions .wr-end-reward{white-space:nowrap}
+      .wr-f-next,.wr-f-challenges{overflow:hidden;
+        padding:6px 11px!important}
+      .wr-f-next p,.wr-f-challenges p{font-size:11px!important;
+        line-height:1.25!important}
+      .wr-f-challenges>div{margin-top:3px!important}
+      .wr-f-actions{margin-top:0!important}
+      .wr-f-action-row{gap:8px!important}
+      .wr-f-action-row button{height:52px!important;min-width:0;
+        flex:1 1 0!important;padding:0 8px!important;
+        font-size:clamp(15px,4.6vw,21px)!important;
+        line-height:1!important;white-space:nowrap;overflow:hidden}
+      @media (orientation:landscape) and (max-height:560px){
+        .wr-safe-shell .wr-final-panel{height:100%;gap:4px 14px;
+          padding:10px 14px!important}
+        .wr-safe-shell .wr-f-title{font-size:26px!important}
+        .wr-safe-shell .wr-f-cup svg{height:56px!important}
+        .wr-safe-shell .wr-f-score>div:first-child{
+          font-size:29px!important}
+        .wr-safe-shell .wr-f-missions{display:flex;
+          flex-direction:column;min-height:0;overflow:hidden}
+        .wr-safe-shell .wr-f-missions ul{overflow-y:auto!important}
+        .wr-safe-shell .wr-f-action-row button{height:46px!important;
+          font-size:16px!important}
+      }
+      .wr-safe-shell.wr-rotated .wr-final-panel{height:100%;
+        gap:4px 14px;padding:10px 14px!important}
+      .wr-safe-shell.wr-rotated .wr-f-title{font-size:26px!important}
+      .wr-safe-shell.wr-rotated .wr-f-cup svg{height:56px!important}
+      .wr-safe-shell.wr-rotated .wr-f-score>div:first-child{
+        font-size:29px!important}
+      .wr-safe-shell.wr-rotated .wr-f-missions{display:flex;
+        flex-direction:column;min-height:0;overflow:hidden}
+      .wr-safe-shell.wr-rotated .wr-f-missions ul{
+        overflow-y:auto!important}
+      .wr-safe-shell.wr-rotated .wr-f-action-row button{
+        height:46px!important;font-size:16px!important}
     </style>
   </head>
   <body>
@@ -18474,7 +18558,7 @@ function TC(){return m.jsx("span",{role:"img","aria-label":"Coppa del record mig
        ricarica con cache-bust preservando dati locali/account. */
     (function () {
       "use strict";
-      var MARKER = "v4.1-20270101-bot-visible-sheets";
+      var MARKER = "v4.1-20270102-finale-unica-schermata";
       var INTERVAL_MS = 5 * 60 * 1000;
       var pendingMarker = null, dismissedMarker = null;
       var lastCheck = 0, checking = false, banner = null;
