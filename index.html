@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- wr-build: v4.1-20270101-icone-premium -->
+<!-- wr-build: v4.1-20270101-icone-premium2b -->
 <!--
   ================================================================
   WAVE RIDER 3D — versione ONLINE v4.1 (codice sorgente completo)
@@ -15,6 +15,31 @@
   il cambio giocatore dalla Home/Missioni resta. Diagnostica:
   data-wr-ask-player="startup" su <html> e sul dialogo,
   data-wr-player-popup="home" sul popup.
+  Admin elimina giocatori + icone senza cerchio (01/01,
+  stessa v4.1): in Admin elenco giocatori del dispositivo
+  con ELIMINA per ciascuno, 2 conferme e backup automatico
+  prima (ripristinabile in Admin); rimuove solo dati locali
+  separati, account Supabase remoto intatto (forgetLocal).
+  Se attivo eliminato: popup SCEGLI IL GIOCATORE (nuovo se
+  ultimo). Icone laterali Home SVG grandi senza disco/
+  bordo circolare, ombra/glow, tocco ampio, badge visibili.
+  Diagnostica: data-wr-admin-delete-player="1",
+  data-wr-dock-icons="svg-premium-nocircle" su <html>.
+  Icone premium 2 (01/01, stessa v4.1): ridisegnate glossy
+  3D (volume, luce dall'alto, ombra a terra, contorni netti,
+  52px portrait / 38 landscape), sempre senza cerchio,
+  layout 4+4 e badge persistenti invariati. Diagnostica:
+  data-wr-dock-icons="svg-premium2-nocircle" su <html>.
+  Badge XP Home (01/01): dentro il bordo destro del box XP
+  con z-index sopra il box monete, interamente visibile
+  senza sovrapporre le monete, portrait/landscape; badge
+  surfer a filo icona. Diagnostica:
+  data-wr-xp-badge="inside-visible" su <html>.
+  Popup giocatore modale (01/01): overlay z90 opaco sopra
+  ogni schermata, icone laterali nascoste/non cliccabili
+  finche' presente; dopo la scelta rimosso dal DOM, nessuna
+  sovrapposizione in Impostazioni/altre schermate,
+  portrait/landscape.
   Controllo aggiornamenti (01/01, stessa v4.1): ogni 5 minuti
   e al ritorno in primo piano/focus, fetch no-store (Range
   iniziale) di index.html e confronto del marker wr-build in
@@ -3687,7 +3712,18 @@ button.wr-hb-box:active{transform:scale(.98)}
       .wr-player-popup-overlay{
         background:rgba(3,18,24,.72)!important;
         backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
-        z-index:40!important}
+        z-index:90!important;pointer-events:auto!important}
+      /* Popup modale sopra tutto (01/01): finche' SCEGLI IL
+         GIOCATORE e' presente, icone laterali nascoste e non
+         cliccabili (niente navigazione in Impostazioni/altre
+         schermate, portrait/landscape/rotata); alla scelta il
+         popup esce dal DOM e le icone tornano, nessuna
+         sovrapposizione residua. */
+      .wr-safe-shell:has(.wr-player-popup-overlay) .wr-dock-ico,
+      .wr-safe-shell:has(.wr-player-popup-overlay) .wr-dock-chat,
+      .wr-safe-shell:has(.wr-player-popup-overlay) .wr-dock-gear,
+      .wr-safe-shell:has(.wr-player-popup-overlay) .wr-dock-rotate{
+        visibility:hidden!important;pointer-events:none!important}
       .wr-player-popup{
         margin:auto;width:100%;max-width:520px;max-height:100%;
         overflow-y:auto;background:#06222b!important;
@@ -17672,7 +17708,7 @@ function TC(){return m.jsx("span",{role:"img","aria-label":"Coppa del record mig
        ricarica con cache-bust preservando dati locali/account. */
     (function () {
       "use strict";
-      var MARKER = "v4.1-20270101-icone-premium";
+      var MARKER = "v4.1-20270101-icone-premium2b";
       var INTERVAL_MS = 5 * 60 * 1000;
       var pendingMarker = null, dismissedMarker = null;
       var lastCheck = 0, checking = false, banner = null;
@@ -17773,10 +17809,10 @@ function TC(){return m.jsx("span",{role:"img","aria-label":"Coppa del record mig
     })();
     </script>
     <style id="wr-dock-icons-nocircle">
-      /* Icone laterali Home senza cerchio (01/01/2027, v4.1):
-         niente disco/bordo circolare, icone SVG grandi e
-         dettagliate con ombra/glow leggeri sull'onda, area
-         tocco ampia invisibile, badge numerici ben visibili. */
+      /* Icone laterali Home premium 2 (01/01/2027, v4.1):
+         niente cerchio/disco, SVG glossy 3D grandi con volume,
+         luce dall'alto e ombra a terra; tocco ampio invisibile,
+         badge numerici persistenti ben visibili. */
       .wr-safe-shell .wr-dock-ico,.wr-safe-shell .wr-dock-chat,
       .wr-safe-shell .wr-dock-gear,.wr-safe-shell .wr-dock-rotate{
         background:transparent!important;border:0!important;
@@ -17791,44 +17827,66 @@ function TC(){return m.jsx("span",{role:"img","aria-label":"Coppa del record mig
       .wr-safe-shell .wr-dock-gear::before,.wr-safe-shell .wr-dock-rotate::before{
         content:none!important;display:none!important}
       .wr-dock-svg{display:flex;align-items:center;justify-content:center;
-        width:100%;height:100%;pointer-events:none}
-      .wr-dock-svg svg{width:48px;height:48px;max-width:88%;max-height:88%;
-        filter:drop-shadow(0 2px 3px rgba(2,18,26,.85))
-          drop-shadow(0 0 7px rgba(47,212,196,.38))}
+        width:100%;height:100%;pointer-events:none;
+        transition:transform .16s ease}
+      .wr-dock-svg svg{width:52px;height:52px;max-width:94%;max-height:94%;
+        filter:saturate(1.1) contrast(1.05)
+          drop-shadow(0 3px 3px rgba(2,18,26,.9))
+          drop-shadow(0 0 9px rgba(47,212,196,.45))}
       @media (orientation:landscape) and (max-height:560px){
-        .wr-dock-svg svg{width:34px;height:34px}}
-      .wr-safe-shell.wr-rotated .wr-dock-svg svg{width:34px;height:34px}
+        .wr-dock-svg svg{width:38px;height:38px}}
+      .wr-safe-shell.wr-rotated .wr-dock-svg svg{width:38px;height:38px}
+      @media (hover:hover) and (pointer:fine){
+        .wr-safe-shell .wr-dock-ico:hover .wr-dock-svg,
+        .wr-safe-shell .wr-dock-chat:hover .wr-dock-svg,
+        .wr-safe-shell .wr-dock-gear:hover .wr-dock-svg,
+        .wr-safe-shell .wr-dock-rotate:hover .wr-dock-svg{
+          transform:translateY(-1px) scale(1.07)}}
       .wr-safe-shell .wr-dock-ico:active .wr-dock-svg,
       .wr-safe-shell .wr-dock-chat:active .wr-dock-svg,
       .wr-safe-shell .wr-dock-gear:active .wr-dock-svg,
-      .wr-safe-shell .wr-dock-rotate:active .wr-dock-svg{transform:scale(.92)}
+      .wr-safe-shell .wr-dock-rotate:active .wr-dock-svg{transform:scale(.9)}
+      @media (prefers-reduced-motion:reduce){
+        .wr-dock-svg{transition:none}}
       .wr-safe-shell .wr-dock-badge{top:-7px!important;right:-7px!important;
-        min-width:21px!important;height:21px!important;padding:0 5px!important;
-        font-size:12px!important;background:#ff5a3c!important;color:#fff!important;
-        border:2px solid #fff7ea!important;z-index:6!important;
-        box-shadow:0 3px 9px rgba(2,18,26,.75),0 0 10px rgba(255,90,60,.55)!important}
+        min-width:22px!important;height:22px!important;padding:0 5px!important;
+        font-size:12.5px!important;font-weight:900!important;
+        background:linear-gradient(180deg,#ff7a4d,#e83e3e)!important;
+        color:#fff!important;border:2px solid #fff7ea!important;z-index:6!important;
+        box-shadow:0 3px 9px rgba(2,18,26,.8),0 0 11px rgba(255,90,60,.6)!important}
+      /* Badge potenziamenti box XP (01/01): interamente
+         visibile dentro il bordo destro del box XP, sopra il
+         box monete (z-index), mai tagliato ne' sovrapposto;
+         portrait e landscape. Badge surfer nel dock a filo
+         icona, sempre intero. */
+      .wr-safe-shell .wr-home-balance{overflow:visible!important}
+      .wr-safe-shell .wr-hb-xp{position:relative;z-index:3;
+        overflow:visible!important}
+      .wr-safe-shell .wr-hb-coins{position:relative;z-index:1}
+      .wr-safe-shell .wr-hb-xp .wr-dock-badge{
+        top:-10px!important;right:8px!important;z-index:6!important}
+      .wr-safe-shell .wr-dock-surfer .wr-dock-badge{
+        top:-4px!important;right:-4px!important;z-index:6!important}
       .wr-safe-shell .wr-dock-rotate[data-wr-rotated-on="1"] .wr-dock-svg svg{
-        filter:drop-shadow(0 2px 3px rgba(2,18,26,.85))
-          drop-shadow(0 0 10px rgba(255,215,106,.95))}
+        filter:saturate(1.15) contrast(1.05)
+          drop-shadow(0 3px 3px rgba(2,18,26,.9))
+          drop-shadow(0 0 12px rgba(255,215,106,1))}
     </style>
     <script>
-    /* Icone dock SVG (01/01/2027): sostituisce le emoji nei
-       pulsanti laterali Home (surfer, spot, premio, missioni,
-       classifica, chat, impostazioni, rotazione) con SVG
-       coerenti e dettagliate, senza cerchio intorno. Badge
-       numerici React intatti. Diagnostica:
-       data-wr-dock-icons="svg-premium-nocircle" su <html>. */
+    /* Icone dock SVG premium 2 (01/01/2027): glossy 3D, senza
+       cerchio; badge numerici React intatti. Diagnostica:
+       data-wr-dock-icons="svg-premium2-nocircle" su <html>. */
     (function () {
       "use strict";
       var ICONS = {
-        "wr-dock-surfer": '<svg viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="wrg-wave" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ff3e2"/><stop offset=".55" stop-color="#12b5a5"/><stop offset="1" stop-color="#0a6e7e"/></linearGradient><linearGradient id="wrg-board" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd76a"/><stop offset=".5" stop-color="#ff7a3c"/><stop offset="1" stop-color="#e83e3e"/></linearGradient></defs><ellipse cx="28" cy="50" rx="17" ry="3.4" fill="rgba(2,18,26,.45)"/><path d="M5 42c7-14 19-21 33-19-9 2-14 8-14 16 6-6 15-7 24-3-5 9-15 14-26 12S8 47 5 42z" fill="url(#wrg-wave)" stroke="#eafffb" stroke-width="1.8"/><path d="M12 40c6 4 14 5 22 2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".9"/><path d="M8 44c14 3 30-1 42-11-3 6-12 12-24 13S10 47 8 44z" fill="url(#wrg-board)" stroke="#fff3c4" stroke-width="1.8"/><circle cx="33" cy="10" r="5" fill="#ffd9a8" stroke="#06222b" stroke-width="1.6"/><path d="M29 7c2-3 7-3 9 1-3-1-6-1-9-1z" fill="#5a3a1e"/><path d="M32 15l-7 11 7 6 1 8M25 26l-11 2M32 18l11-5M32 32l9 6" fill="none" stroke="#0b2e3d" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 15l-7 11 7 6" fill="none" stroke="#ff5a3c" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 17l-4 7" stroke="#ffb3a3" stroke-width="2" stroke-linecap="round"/></svg>',
-        "wr-dock-spot": '<svg viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="wrg-pin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset=".55" stop-color="#ff5a3c"/><stop offset="1" stop-color="#c81e3a"/></linearGradient><radialGradient id="wrg-sea" cx=".35" cy=".3" r="1"><stop offset="0" stop-color="#1b6f86"/><stop offset="1" stop-color="#041e2a"/></radialGradient></defs><ellipse cx="28" cy="52" rx="11" ry="2.8" fill="rgba(2,18,26,.45)"/><path d="M28 52S11 37 11 22a17 17 0 1 1 34 0c0 15-17 30-17 30z" fill="url(#wrg-pin)" stroke="#fff3c4" stroke-width="2.2"/><path d="M17 13a15 15 0 0 1 9-5" fill="none" stroke="#ffe9c9" stroke-width="3" stroke-linecap="round" opacity=".85"/><circle cx="28" cy="22" r="10.5" fill="url(#wrg-sea)" stroke="#eafffb" stroke-width="1.6"/><path d="M19 25c4-5 9-6 14-4-3 1-4 4-4 6 3-2 5-3 8-1-1 4-5 6-9 6s-8-3-9-7z" fill="#2fd4c4"/><path d="M21 29c3 1.6 7 2 11 .8" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>',
-        "wr-dock-reward": '<svg viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="wrg-gift" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd76a"/><stop offset="1" stop-color="#f08a1d"/></linearGradient><linearGradient id="wrg-ribbon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8fb3"/><stop offset="1" stop-color="#e83e6b"/></linearGradient></defs><ellipse cx="28" cy="52" rx="16" ry="3" fill="rgba(2,18,26,.45)"/><path d="M28 16c-7 0-12-4-11-8 1-4 8-4 11 2 3-6 10-6 11-2 1 4-4 8-11 8z" fill="url(#wrg-ribbon)" stroke="#fff3c4" stroke-width="1.8"/><rect x="7" y="17" width="42" height="10" rx="2.5" fill="#e83e6b" stroke="#fff3c4" stroke-width="1.8"/><path d="M10 27h36v20a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z" fill="url(#wrg-gift)" stroke="#fff3c4" stroke-width="1.8"/><rect x="24.5" y="17" width="7" height="34" fill="url(#wrg-ribbon)"/><path d="M14 33h5M37 42h5M14 43h3" stroke="#fff3c4" stroke-width="2.6" stroke-linecap="round"/><path d="M12 20h32" stroke="#ffb3c9" stroke-width="2" stroke-linecap="round" opacity=".8"/></svg>',
-        "wr-dock-missions": '<svg viewBox="0 0 56 56" aria-hidden="true"><defs><radialGradient id="wrg-tgt" cx=".35" cy=".3" r="1.1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9e6ea"/></radialGradient><linearGradient id="wrg-red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a5c"/><stop offset="1" stop-color="#d81f3c"/></linearGradient></defs><ellipse cx="25" cy="52" rx="15" ry="3" fill="rgba(2,18,26,.45)"/><circle cx="25" cy="31" r="19" fill="url(#wrg-tgt)" stroke="#06222b" stroke-width="1.8"/><circle cx="25" cy="31" r="13.5" fill="url(#wrg-red)"/><circle cx="25" cy="31" r="8.2" fill="url(#wrg-tgt)"/><circle cx="25" cy="31" r="3.8" fill="#d81f3c"/><path d="M25 31L47 9" stroke="#ffd76a" stroke-width="4" stroke-linecap="round"/><path d="M25 31L47 9" stroke="#b97a12" stroke-width="1.4" stroke-linecap="round"/><path d="M40 4l11-1-1 11-6-4z" fill="#2fd4c4" stroke="#eafffb" stroke-width="1.6" stroke-linejoin="round"/><path d="M47 9l-8 1 4 6z" fill="#8fe8dc"/></svg>',
-        "wr-dock-board": '<svg viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="wrg-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffeeb0"/><stop offset=".5" stop-color="#ffd76a"/><stop offset="1" stop-color="#e8a91c"/></linearGradient></defs><ellipse cx="28" cy="52" rx="15" ry="3" fill="rgba(2,18,26,.45)"/><path d="M16 8h24v11a12 12 0 0 1-24 0z" fill="url(#wrg-gold)" stroke="#fff3c4" stroke-width="2"/><path d="M16 11H8a8.5 8.5 0 0 0 10 10M40 11h8a8.5 8.5 0 0 1-10 10" fill="none" stroke="#f0b429" stroke-width="4.2"/><path d="M20 11v12" stroke="#fff8d6" stroke-width="3.4" stroke-linecap="round" opacity=".85"/><path d="M28 13l2.1 4.4 4.9.7-3.5 3.4.8 4.8-4.3-2.3-4.3 2.3.8-4.8L21 18.1l4.9-.7z" fill="#fff8d6" stroke="#d99a16" stroke-width=".8"/><path d="M24.5 30h7l1.2 8H23.3z" fill="#f0b429"/><rect x="17" y="38" width="22" height="6" rx="2.4" fill="#b97a12" stroke="#fff3c4" stroke-width="1.6"/><rect x="13" y="46" width="30" height="5" rx="2.4" fill="#8a5a0d"/></svg>',
-        "wr-dock-chat": '<svg viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="wrg-chat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cdeef2"/></linearGradient></defs><ellipse cx="28" cy="52" rx="15" ry="3" fill="rgba(2,18,26,.4)"/><path d="M11 8h34a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H26L13 51V40h-2a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z" fill="url(#wrg-chat)" stroke="#2fd4c4" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 13h28" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/><circle cx="19" cy="24" r="3.6" fill="#0e7c86"/><circle cx="28" cy="24" r="3.6" fill="#12b5a5"/><circle cx="37" cy="24" r="3.6" fill="#ff7a3c"/><circle cx="17.8" cy="22.8" r="1.1" fill="#bff3ec"/><circle cx="26.8" cy="22.8" r="1.1" fill="#bff3ec"/><circle cx="35.8" cy="22.8" r="1.1" fill="#ffe0c9"/></svg>',
-        "wr-dock-gear": '<svg viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="wrg-metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4fbff"/><stop offset=".5" stop-color="#b9d2dc"/><stop offset="1" stop-color="#6f93a3"/></linearGradient><radialGradient id="wrg-hub" cx=".35" cy=".3" r="1.1"><stop offset="0" stop-color="#3a7d8f"/><stop offset="1" stop-color="#0a2e3d"/></radialGradient></defs><ellipse cx="28" cy="52" rx="14" ry="2.8" fill="rgba(2,18,26,.45)"/><g fill="url(#wrg-metal)" stroke="#33565f" stroke-width="1.4" stroke-linejoin="round"><path d="M24 4h8l1.6 8h-11.2z"/><path d="M24 4h8l1.6 8h-11.2z" transform="rotate(45 28 28)"/><path d="M24 4h8l1.6 8h-11.2z" transform="rotate(90 28 28)"/><path d="M24 4h8l1.6 8h-11.2z" transform="rotate(135 28 28)"/><path d="M24 4h8l1.6 8h-11.2z" transform="rotate(180 28 28)"/><path d="M24 4h8l1.6 8h-11.2z" transform="rotate(225 28 28)"/><path d="M24 4h8l1.6 8h-11.2z" transform="rotate(270 28 28)"/><path d="M24 4h8l1.6 8h-11.2z" transform="rotate(315 28 28)"/><circle cx="28" cy="28" r="15.5"/></g><circle cx="28" cy="28" r="15.5" fill="none" stroke="#eaf7fb" stroke-width="1.6" opacity=".7"/><circle cx="28" cy="28" r="8" fill="url(#wrg-hub)" stroke="#eafffb" stroke-width="2"/><circle cx="28" cy="28" r="3" fill="#8fe8dc"/><path d="M17 19a13 13 0 0 1 7-5" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" opacity=".9"/></svg>',
-        "wr-dock-rotate": '<svg viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="wrg-rot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bff3ec"/><stop offset=".55" stop-color="#2fd4c4"/><stop offset="1" stop-color="#0e7c86"/></linearGradient></defs><ellipse cx="28" cy="52" rx="14" ry="2.8" fill="rgba(2,18,26,.4)"/><path d="M45 23a18 18 0 1 0 2 11" fill="none" stroke="url(#wrg-rot)" stroke-width="6.4" stroke-linecap="round"/><path d="M45 23a18 18 0 1 0 2 11" fill="none" stroke="#eafffb" stroke-width="1.6" stroke-linecap="round" opacity=".55" transform="translate(-1.4 -1.4)"/><path d="M49 7v16H33z" fill="#ffd76a" stroke="#fff3c4" stroke-width="2" stroke-linejoin="round"/><path d="M17 41a14 14 0 0 0 20 3" fill="none" stroke="#12b5a5" stroke-width="4.6" stroke-linecap="round" opacity=".8"/></svg>'
+        "wr-dock-surfer": '<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="w2wave" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8ff7e6"/><stop offset=".45" stop-color="#14c2b2"/><stop offset="1" stop-color="#076b7d"/></linearGradient><linearGradient id="w2board" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe27a"/><stop offset=".5" stop-color="#ff7a3c"/><stop offset="1" stop-color="#e83e3e"/></linearGradient><linearGradient id="w2suit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a4d"/><stop offset="1" stop-color="#c81e3a"/></linearGradient></defs><ellipse cx="32" cy="58" rx="20" ry="3.6" fill="rgba(2,18,26,.5)"/><path d="M4 50C8 30 24 18 42 20c-11 2-18 10-17 20 7-7 18-8 29-3-5 11-17 17-30 15S7 56 4 50z" fill="url(#w2wave)" stroke="#eafffb" stroke-width="2.2" stroke-linejoin="round"/><path d="M10 32c6-7 16-11 27-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/><path d="M14 47c7 4 16 5 25 2" fill="none" stroke="#d9fff8" stroke-width="2.6" stroke-linecap="round"/><circle cx="9" cy="42" r="2.4" fill="#fff"/><circle cx="16" cy="28" r="2" fill="#fff" opacity=".9"/><circle cx="50" cy="42" r="2.2" fill="#fff" opacity=".9"/><path d="M7 53c16 3 35-1 50-13-3 7-14 14-28 15S10 56 7 53z" fill="url(#w2board)" stroke="#fff3c4" stroke-width="2" stroke-linejoin="round"/><path d="M14 52c12 1 26-3 36-10" fill="none" stroke="#fff8d6" stroke-width="2.2" stroke-linecap="round"/><circle cx="38" cy="9" r="5.6" fill="#ffd9a8" stroke="#5a3a1e" stroke-width="1.6"/><path d="M33 7c2-4 9-4 11 1-4-1-8-1-11-1z" fill="#4a2c14"/><path d="M37 15l-8 12 8 7 1 9M29 27l-13 3M37 18l13-6M37 34l11 7" fill="none" stroke="#0b2e3d" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 15l-8 12 8 7" fill="none" stroke="url(#w2suit)" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 17l-4 7" stroke="#ffc4b3" stroke-width="2.2" stroke-linecap="round"/></svg>',
+        "wr-dock-spot": '<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="w2pin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc46b"/><stop offset=".5" stop-color="#ff5a3c"/><stop offset="1" stop-color="#b3122f"/></linearGradient><radialGradient id="w2sea" cx=".35" cy=".28" r="1.1"><stop offset="0" stop-color="#2a8aa5"/><stop offset="1" stop-color="#041e2a"/></radialGradient></defs><ellipse cx="32" cy="60" rx="13" ry="3" fill="rgba(2,18,26,.5)"/><path d="M32 60S12 43 12 25a20 20 0 1 1 40 0c0 18-20 35-20 35z" fill="url(#w2pin)" stroke="#fff3c4" stroke-width="2.4" stroke-linejoin="round"/><path d="M19 15a18 18 0 0 1 11-6" fill="none" stroke="#ffe9c9" stroke-width="3.6" stroke-linecap="round" opacity=".9"/><path d="M44 36c2 6-4 14-12 24 10-8 16-16 14-24z" fill="#8f0f28" opacity=".45"/><circle cx="32" cy="25" r="12.5" fill="url(#w2sea)" stroke="#eafffb" stroke-width="1.8"/><circle cx="38" cy="19" r="3" fill="#ffd76a"/><path d="M21 29c5-6 11-7 17-5-4 1-5 5-5 7 3-3 7-3 10-1-1 5-6 8-11 8s-10-4-11-9z" fill="#2fd4c4"/><path d="M24 34c4 2 9 2 14 1" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+        "wr-dock-reward": '<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="w2gift" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#e07b12"/></linearGradient><linearGradient id="w2rib" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa8c5"/><stop offset="1" stop-color="#d81f5c"/></linearGradient></defs><ellipse cx="32" cy="59" rx="19" ry="3.2" fill="rgba(2,18,26,.5)"/><path d="M32 18c-8 0-14-5-13-9 1-5 10-5 13 2 3-7 12-7 13-2 1 4-5 9-13 9z" fill="url(#w2rib)" stroke="#fff3c4" stroke-width="2" stroke-linejoin="round"/><path d="M25 12c2-2 5-1 7 2M39 12c-2-2-5-1-7 2" fill="none" stroke="#ffd3e2" stroke-width="2" stroke-linecap="round"/><rect x="6" y="19" width="52" height="12" rx="3" fill="#e83e6b" stroke="#fff3c4" stroke-width="2"/><path d="M10 31h44v22a5 5 0 0 1-5 5H15a5 5 0 0 1-5-5z" fill="url(#w2gift)" stroke="#fff3c4" stroke-width="2" stroke-linejoin="round"/><rect x="28" y="19" width="8" height="39" fill="url(#w2rib)"/><path d="M10 31h44v5H10z" fill="#b95f08" opacity=".35"/><path d="M14 40h6M44 49h6M14 50h4" stroke="#fff3c4" stroke-width="3" stroke-linecap="round"/><path d="M11 23h42" stroke="#ffc4d6" stroke-width="2.4" stroke-linecap="round" opacity=".85"/><path d="M55 8l1.2 3.4L60 12.6l-3.8 1.2L55 17l-1.2-3.2L50 12.6l3.8-1.2z" fill="#fff3c4"/></svg>',
+        "wr-dock-missions": '<svg viewBox="0 0 64 64" aria-hidden="true"><defs><radialGradient id="w2tgt" cx=".35" cy=".28" r="1.15"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c3d6dd"/></radialGradient><linearGradient id="w2red" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9a5c"/><stop offset="1" stop-color="#c11230"/></linearGradient></defs><ellipse cx="28" cy="59" rx="18" ry="3.2" fill="rgba(2,18,26,.5)"/><circle cx="28" cy="36" r="22" fill="url(#w2tgt)" stroke="#06222b" stroke-width="2"/><circle cx="28" cy="36" r="15.5" fill="url(#w2red)"/><circle cx="28" cy="36" r="9.5" fill="url(#w2tgt)"/><circle cx="28" cy="36" r="4.4" fill="#c11230"/><path d="M14 24a17 17 0 0 1 9-7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/><path d="M28 36L54 10" stroke="#ffd76a" stroke-width="4.6" stroke-linecap="round"/><path d="M28 36L54 10" stroke="#b97a12" stroke-width="1.5" stroke-linecap="round"/><path d="M46 3l13-1-1 13-7-5z" fill="#2fd4c4" stroke="#eafffb" stroke-width="1.8" stroke-linejoin="round"/><path d="M54 10l-9 1 5 7z" fill="#8fe8dc"/></svg>',
+        "wr-dock-board": '<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="w2gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".5" stop-color="#ffd76a"/><stop offset="1" stop-color="#d98e10"/></linearGradient></defs><ellipse cx="32" cy="59" rx="18" ry="3.2" fill="rgba(2,18,26,.5)"/><path d="M18 7h28v13a14 14 0 0 1-28 0z" fill="url(#w2gold)" stroke="#fff3c4" stroke-width="2.2" stroke-linejoin="round"/><path d="M18 11H9a10 10 0 0 0 12 12M46 11h9a10 10 0 0 1-12 12" fill="none" stroke="#e8a91c" stroke-width="5"/><path d="M18 11H9a10 10 0 0 0 12 12M46 11h9a10 10 0 0 1-12 12" fill="none" stroke="#ffeeb0" stroke-width="1.8" opacity=".8"/><path d="M23 11v14" stroke="#fff8d6" stroke-width="4" stroke-linecap="round" opacity=".9"/><path d="M32 13l2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8z" fill="#fff8d6" stroke="#d99a16" stroke-width="1" stroke-linejoin="round"/><path d="M28 34h8l1.4 9H26.6z" fill="#e8a91c"/><rect x="19" y="43" width="26" height="7" rx="2.6" fill="#b97a12" stroke="#fff3c4" stroke-width="1.8"/><rect x="14" y="52" width="36" height="6" rx="2.6" fill="#8a5a0d" stroke="#ffd76a" stroke-width="1.2"/><path d="M52 4l1 2.8L56 7.8l-3 1L52 11.6l-1-2.8-3-1 3-1z" fill="#fff3c4"/></svg>',
+        "wr-dock-chat": '<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="w2chat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#bfe9ef"/></linearGradient></defs><ellipse cx="32" cy="59" rx="18" ry="3.2" fill="rgba(2,18,26,.45)"/><path d="M13 7h38a7 7 0 0 1 7 7v23a7 7 0 0 1-7 7H30L15 58V44h-2a7 7 0 0 1-7-7V14a7 7 0 0 1 7-7z" fill="url(#w2chat)" stroke="#12b5a5" stroke-width="2.8" stroke-linejoin="round"/><path d="M13 13h32" stroke="#ffffff" stroke-width="3.6" stroke-linecap="round"/><path d="M10 38h44" stroke="#8fd8de" stroke-width="2" opacity=".6"/><circle cx="21" cy="27" r="4.4" fill="#0e7c86"/><circle cx="32" cy="27" r="4.4" fill="#12b5a5"/><circle cx="43" cy="27" r="4.4" fill="#ff7a3c"/><circle cx="19.6" cy="25.4" r="1.4" fill="#d9fff8"/><circle cx="30.6" cy="25.4" r="1.4" fill="#d9fff8"/><circle cx="41.6" cy="25.4" r="1.4" fill="#ffe0c9"/></svg>',
+        "wr-dock-gear": '<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="w2metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#b9d2dc"/><stop offset="1" stop-color="#5f8296"/></linearGradient><radialGradient id="w2hub" cx=".35" cy=".28" r="1.15"><stop offset="0" stop-color="#3a9db5"/><stop offset="1" stop-color="#0a2e3d"/></radialGradient></defs><ellipse cx="32" cy="59" rx="17" ry="3" fill="rgba(2,18,26,.5)"/><g fill="url(#w2metal)" stroke="#33565f" stroke-width="1.6" stroke-linejoin="round"><path d="M27 3h10l2 10H25z"/><path d="M27 3h10l2 10H25z" transform="rotate(45 32 32)"/><path d="M27 3h10l2 10H25z" transform="rotate(90 32 32)"/><path d="M27 3h10l2 10H25z" transform="rotate(135 32 32)"/><path d="M27 3h10l2 10H25z" transform="rotate(180 32 32)"/><path d="M27 3h10l2 10H25z" transform="rotate(225 32 32)"/><path d="M27 3h10l2 10H25z" transform="rotate(270 32 32)"/><path d="M27 3h10l2 10H25z" transform="rotate(315 32 32)"/><circle cx="32" cy="32" r="18.5"/></g><circle cx="32" cy="32" r="18.5" fill="none" stroke="#eaf7fb" stroke-width="1.8" opacity=".75"/><path d="M19 21a15 15 0 0 1 8-6" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity=".95"/><circle cx="32" cy="32" r="9.5" fill="url(#w2hub)" stroke="#eafffb" stroke-width="2.2"/><circle cx="32" cy="32" r="3.6" fill="#8fe8dc"/><circle cx="30.6" cy="30.4" r="1.2" fill="#fff"/></svg>',
+        "wr-dock-rotate": '<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="w2rot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9fff8"/><stop offset=".55" stop-color="#2fd4c4"/><stop offset="1" stop-color="#0e7c86"/></linearGradient><linearGradient id="w2phone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a7d8f"/><stop offset="1" stop-color="#0a2e3d"/></linearGradient></defs><ellipse cx="32" cy="59" rx="17" ry="3" fill="rgba(2,18,26,.45)"/><path d="M53 26a22 22 0 1 0 2 13" fill="none" stroke="url(#w2rot)" stroke-width="7.6" stroke-linecap="round"/><path d="M53 26a22 22 0 1 0 2 13" fill="none" stroke="#eafffb" stroke-width="2" stroke-linecap="round" opacity=".6" transform="translate(-1.6 -1.6)"/><path d="M58 7v19H39z" fill="#ffd76a" stroke="#fff3c4" stroke-width="2.2" stroke-linejoin="round"/><g transform="rotate(24 32 34)"><rect x="24" y="19" width="16" height="30" rx="3.4" fill="url(#w2phone)" stroke="#eafffb" stroke-width="2"/><rect x="27" y="24" width="10" height="17" rx="1.6" fill="#8fe8dc" opacity=".9"/><circle cx="32" cy="45" r="1.8" fill="#eafffb"/></g></svg>'
       };
       function enhance() {
         try {
@@ -17856,10 +17914,11 @@ function TC(){return m.jsx("span",{role:"img","aria-label":"Coppa del record mig
         } catch (e) {}
       }
       try {
-        document.documentElement.setAttribute("data-wr-dock-icons", "svg-premium-nocircle");
+        document.documentElement.setAttribute("data-wr-dock-icons", "svg-premium2-nocircle");
+        document.documentElement.setAttribute("data-wr-xp-badge", "inside-visible");
         document.documentElement.setAttribute("data-wr-admin-delete-player", "1");
       } catch (e) {}
-      console.log("[Wave Rider] DOCK-ICONS svg-nocircle on");
+      console.log("[Wave Rider] DOCK-ICONS svg-premium2-nocircle on");
       enhance();
       document.addEventListener("DOMContentLoaded", enhance);
       setInterval(enhance, 600);
