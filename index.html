@@ -16371,6 +16371,12 @@ function TC(){return m.jsx("span",{role:"img","aria-label":"Coppa del record mig
    Sign-Ins e' disattivo, il gioco continua esattamente come
    prima su localStorage e riprova piu' tardi.
    Diagnostica aggiuntiva: data-wr-supabase-lib="rest-direct".
+   01/01/2027: host tjlhuodgvkzwmjlwbhkx.supabase.co NXDOMAIN
+   (Google/Cloudflare DoH) = progetto Free in pausa/cancellato
+   o ref errato: serve Resume/Restore in dashboard Supabase
+   (o URL corretto da Settings > API). Client corretto:
+   publishable key solo in "apikey" (non e' un JWT: mai
+   Authorization Bearer), Authorization solo JWT utente.
    Diagnostica: data-wr-supabase su <html>, log
    "[Wave Rider] SUPABASE ...", window.WaveRiderSupabase.
    Non pubblicato online senza consenso esplicito di Gabriele.
@@ -16643,7 +16649,7 @@ function TC(){return m.jsx("span",{role:"img","aria-label":"Coppa del record mig
       var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 10000) : null;
       var headers = Object.assign({ "apikey": SUPABASE_PUBLISHABLE_KEY }, opts.headers || {});
       var ses = readSession();
-      if (ses && ses.access_token && !headers.Authorization) {
+      if (!opts.noAuth && ses && ses.access_token && !headers.Authorization) {
         headers.Authorization = "Bearer " + ses.access_token;
       }
       if (opts.body != null) headers["Content-Type"] = "application/json";
@@ -16703,8 +16709,7 @@ function TC(){return m.jsx("span",{role:"img","aria-label":"Coppa del record mig
     var ses = readSession();
     if (!ses || !ses.refresh_token) return Promise.resolve(null);
     return fetchJson("/auth/v1/token?grant_type=refresh_token", {
-      method: "POST", body: { refresh_token: ses.refresh_token },
-      headers: { Authorization: "Bearer " + SUPABASE_PUBLISHABLE_KEY }
+      method: "POST", body: { refresh_token: ses.refresh_token }, noAuth: true
     }, "auth").then(function (data) {
       var ns = sessionFrom(data);
       if (ns) writeSession(ns);
@@ -16731,8 +16736,7 @@ function TC(){return m.jsx("span",{role:"img","aria-label":"Coppa del record mig
         },
         signInAnonymously: function () {
           return fetchJson("/auth/v1/signup", {
-            method: "POST", body: { data: {} },
-            headers: { Authorization: "Bearer " + SUPABASE_PUBLISHABLE_KEY }
+            method: "POST", body: { data: {} }, noAuth: true
           }, "auth").then(function (data) {
             var ses = sessionFrom(data);
             if (ses) writeSession(ses);
@@ -16768,8 +16772,7 @@ function TC(){return m.jsx("span",{role:"img","aria-label":"Coppa del record mig
         },
         signInWithPassword: function (creds) {
           return fetchJson("/auth/v1/token?grant_type=password", {
-            method: "POST", body: { email: creds.email, password: creds.password },
-            headers: { Authorization: "Bearer " + SUPABASE_PUBLISHABLE_KEY }
+            method: "POST", body: { email: creds.email, password: creds.password }, noAuth: true
           }, "auth").then(function (data) {
             var ses = sessionFrom(data);
             if (ses) writeSession(ses);
@@ -16888,7 +16891,7 @@ function TC(){return m.jsx("span",{role:"img","aria-label":"Coppa del record mig
       } else if (/nickname|check constraint|invalid/i.test(msg)) {
         setStatus("locale", "nickname non valido online (2-24 caratteri, lettere/numeri): gioco locale");
       } else if ((err && err.code === "network") || /load failed|failed to fetch/i.test(msg)) {
-        setStatus("offline", "rete non raggiungibile verso Supabase — gioco locale, riprovo da solo");
+        setStatus("offline", "server online non raggiungibile (progetto Supabase in pausa o rete assente) — gioco locale, riprovo da solo");
       } else {
         setStatus("offline", msg + " — gioco locale, riprovo");
       }
