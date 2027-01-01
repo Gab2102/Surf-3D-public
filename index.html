@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- wr-build: v4.1-20270101-barba-occhiali -->
+<!-- wr-build: v4.1-20270101-barba-allineata -->
 <!--
   ================================================================
   WAVE RIDER 3D — versione ONLINE v4.1 (codice sorgente completo)
@@ -11162,16 +11162,20 @@ function wrBuildModel(t,fem){
           let phi=-2.25+4.5*i/COLS,ap=Math.abs(phi);
           let cf=Math.cos(phi),sf=Math.sin(phi);
           let cheek=Math.sin(Math.min(ap,1.65)/1.65*Math.PI/2);
-          let yTop=1.580+0.024*cheek
-            +0.045*Math.max(0,(ap-1.55)/0.7);
+          /* bordo superiore allineato al viso: sotto il labbro
+             inferiore al centro (bocca libera), sale agli angoli
+             verso i baffi, linea guance bassa, basette alle
+             orecchie; simmetrico per costruzione */
+          let yTop=1.548+0.042*Math.sin(Math.min(ap,0.85)/0.85*Math.PI/2)
+            +0.014*cheek+0.045*Math.max(0,(ap-1.55)/0.7);
           let yBot=lng?1.520-0.085*Math.max(0,cf)
             :1.514+0.016*cheek;
           if(ap>1.9)yBot=1.575;
           let y=yTop+(yBot-yTop)*tt;
           let taper=lng?1-0.30*tt*Math.max(0,cf):1-0.06*tt;
-          let rx=(0.0715+0.006*tt)*taper;
-          let rz=(0.111-0.007*tt)*taper;
-          let strand=Math.sin(phi*95+Math.sin(phi*7)*1.5);
+          let rx=(0.0695+0.005*tt)*taper;
+          let rz=(0.108-0.006*tt)*taper;
+          let strand=Math.sin(phi*95+Math.sin(phi*7)*1.5+Math.sin(phi*23+tt*2.2)*0.8);
           let rad=1+0.010*strand*(0.35+0.65*tt);
           pts.push(sf*rx*rad,y,0.006+cf*rz*rad);
           let sh=0.84+0.16*(0.5+0.5*strand);
@@ -11421,21 +11425,21 @@ function wrBuildModel(t,fem){
        astine fino alle orecchie. */
     let gm=new Ze({color:t.accessoryColor||0x141c2c,roughness:0.4,metalness:0.2});
     for(let side of[-1,1]){
-      let lens=new Ht(new Ms(0.0275,0.0028,8,32),gm);
-      lens.position.copy(relHead(0.036*side,1.660,0.119));
+      let lens=new Ht(new Ms(0.026,0.0024,8,32),gm);
+      lens.position.copy(relHead(0.036*side,1.660,0.125));
       lens.scale.set(1,0.86,1);bones.Head.add(lens);
       let glass=new Ht(new Da(1,16,12),
         new ki({color:0x8fe8dc,transparent:true,opacity:0.16}));
-      glass.position.copy(relHead(0.036*side,1.660,0.118));
-      glass.scale.set(0.0255,0.0225,0.004);bones.Head.add(glass);
+      glass.position.copy(relHead(0.036*side,1.660,0.124));
+      glass.scale.set(0.024,0.021,0.004);bones.Head.add(glass);
       let temple=new Ht(new xs(0.0026,0.0026,0.115,6),gm);
-      temple.position.copy(relHead(0.072*side,1.668,0.058));
+      temple.position.copy(relHead(0.068*side,1.668,0.064));
       temple.rotation.x=Math.PI/2-0.06;
       temple.rotation.z=side*0.10;
       bones.Head.add(temple);
     }
     let bridge=new Ht(new xs(0.0026,0.0026,0.030,6),gm);
-    bridge.position.copy(relHead(0,1.668,0.120));
+    bridge.position.copy(relHead(0,1.668,0.126));
     bridge.rotation.z=Math.PI/2;bones.Head.add(bridge);
   }else if(t.accessory==="necklace"){
     let nm=new Ze({color:t.accessoryColor||t.accent||"#ffd76a",roughness:0.35,metalness:0.6});
